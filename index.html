@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB & Threads Lead Hunter PRO VIP — AI Social Lead Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="licenseGateOverlay" class="license-overlay hidden">
+    <div class="license-card">
+      <div class="lic-top-row">
+        <div class="brand-logo">👑</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-lang="vi" onclick="applyLanguage('vi')">🇻🇳 VI</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">🇺🇸 EN</button>
+          </div>
+          <button type="button" class="btn-close" id="btnCloseLicenseModal" title="Đóng để xem thử giao diện Free">✕</button>
+        </div>
+      </div>
+
+      <h2 data-i18n="licTitle">👑 Mở Khóa Bản PRO VIP</h2>
+      <p class="muted-sm" data-i18n="licSubtitle">Bản Free chỉ xem được dữ liệu mẫu Demo. Nhập Key PRO VIP để mở khóa Quét khách thật Facebook & Threads, Tự tìm Nhóm FB, AI lọc quảng cáo & Bắn Telegram 24/7!</p>
+
+      <div class="lic-perks">
+        <span>✅ Quét khách thật FB & Threads</span>
+        <span>✅ Tự động tìm Hội nhóm FB</span>
+        <span>✅ AI lọc sạch 95% bài quảng cáo</span>
+        <span>✅ Bắn Telegram 24/7 & Xuất CSV</span>
+      </div>
+
+      <div class="lic-field-box mt-12">
+        <label class="field-label" data-i18n="licMachineLabel">MÃ MÁY CỦA BẠN (MACHINE ID — GỬI MÃ NÀY ĐỂ NHẬN KEY):</label>
+        <div class="input-row">
+          <input type="text" id="licMachineIdInput" class="input lic-mono" readonly value="LH-..." />
+          <button type="button" class="btn btn-secondary" id="btnCopyMachineId" data-i18n="licCopyId">📋 Copy Mã Máy</button>
+        </div>
+      </div>
+
+      <div class="lic-field-box mt-12">
+        <label class="field-label" data-i18n="licKeyLabel">NHẬP MÃ KÍCH HOẠT PRO VIP (LICENSE KEY):</label>
+        <input type="text" id="licKeyInput" class="input lic-mono" data-i18n-placeholder="licKeyPlaceholder" placeholder="Dán mã LH-VIP-... hoặc LH-GLB-... vào đây" />
+        <div id="licErrorMsg" class="lic-error hidden"></div>
+        <button type="button" class="btn btn-primary btn-lg w-full mt-12" id="btnActivateLicense" data-i18n="licActivateBtn">
+          🔓 Kích Hoạt Bản PRO VIP Ngay
+        </button>
+      </div>
+
+      <div class="mt-12" id="licVnPaymentBox">
+        <button type="button" class="btn btn-vietqr w-full" onclick="window.openLeadHunterVietQR && window.openLeadHunterVietQR('vip')">
+          🇻🇳 Chưa có Key? Quét QR Vietcombank Mua / Thuê Key PRO VIP (Nhận sau 30s)
+        </button>
+      </div>
+
+      <div class="muted-sm mt-12" data-i18n="licGlobalGuide">
+        💡 Hỗ trợ cấp Key nhanh 24/7 qua Zalo: <b>0348808250 (Nguyễn Tấn Thiện)</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">🎯</div>
+        <div>
+          <h1>FB & Threads Lead Hunter <span class="badge-pro" data-i18n="badgePro">Đa Dịch Vụ + AI Pro</span></h1>
+          <p class="subtitle" data-i18n="appSub">Tự động tìm & lọc khách hàng thật trên Facebook & Threads → Bắn thông báo về Telegram</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="vi" onclick="applyLanguage('vi')">🇻🇳 VI</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="applyLanguage('en')">🇺🇸 EN</button>
+        </div>
+
+        <div class="status-pills" id="statusPills">
+          <span class="pill pill-on" id="pillLicense" style="cursor:pointer;" title="Bấm để xem thông tin bản quyền hoặc đổi Key">🔑 Bản quyền: Pro</span>
+          <span class="pill pill-off" id="pillTelegram">Telegram: Chưa cài</span>
+          <span class="pill pill-off" id="pillAi">AI Gemini: Tắt</span>
+          <span class="pill pill-off" id="pillAutoScan">Quét ngầm: Tắt</span>
+          <span class="pill pill-off" id="pillExtension">Extension: Chờ kết nối</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btnDemoScan" data-i18n="btnDemo" title="Chạy thử dữ liệu mẫu để kiểm tra bộ lọc AI và tin nhắn Telegram">
+            🧪 Chạy Thử Demo
+          </button>
+          <button class="btn btn-threads" id="btnScanThreads" data-i18n="btnThreads" title="Chỉ quét riêng khách mới trên mạng xã hội Threads">
+            🧵 Quét Threads
+          </button>
+          <button class="btn btn-primary" id="btnScanNow" data-i18n="btnScanAll">
+            ⚡ Quét Tất Cả
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Free Mode Banner (Only visible when NOT activated as PRO VIP) -->
+    <div id="freeModeBanner" class="free-mode-banner hidden">
+      <div>
+        🔒 <b>Đang ở Chế Độ Miễn Phí (Free Preview):</b> Bạn chỉ có thể xem giao diện & chạy dữ liệu mẫu Demo. Hãy mở khóa <b>Bản PRO VIP</b> để quét khách thật trên Facebook & Threads!
+      </div>
+      <div class="free-banner-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="btnBannerEnterKey">🔑 Nhập Key PRO VIP</button>
+        <button type="button" class="btn btn-vietqr btn-sm" onclick="window.openLeadHunterVietQR && window.openLeadHunterVietQR('vip')">🇻🇳 Mua Key VietQR</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="leads">
+        <span data-i18n="tabLeads">📊 Khách Hàng Tiềm Năng</span> <span class="tab-count" id="leadCountBadge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="services">
+        <span data-i18n="tabServices">🗂️ Quản Lý Đa Dịch Vụ & Từ Khóa</span> <span class="tab-count" id="serviceCountBadge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="settings" data-i18n="tabSettings">
+        ⚙️ Cấu Hình Telegram, AI & Quét Ngầm
+      </button>
+      <button class="tab-btn" data-tab="extension" data-i18n="tabExtension">
+        🧩 Chrome Extension (Group Kín)
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- TAB 1: LEADS DASHBOARD -->
+    <main class="tab-panel active" id="tab-leads">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statScannedLabel">Tổng bài đã kiểm tra</div>
+          <div class="stat-value" id="statScanned">0</div>
+          <div class="stat-sub" id="statLastScan">Chưa có phiên quét nào</div>
+        </div>
+        <div class="stat-card stat-highlight">
+          <div class="stat-label" data-i18n="statQualifiedLabel">🎯 Khách thật lọc được</div>
+          <div class="stat-value" id="statQualified">0</div>
+          <div class="stat-sub" data-i18n="statQualifiedSub">Đúng nhu cầu cần mua/thuê</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statRejectedLabel">🛡️ Đã chặn Seller / Quảng cáo</div>
+          <div class="stat-value" id="statRejected">0</div>
+          <div class="stat-sub" data-i18n="statRejectedSub">Loại bỏ đối thủ & bài rác</div>
+        </div>
+        <div class="stat-card stat-tele">
+          <div class="stat-label" data-i18n="statTeleLabel">📨 Đã bắn về Telegram</div>
+          <div class="stat-value" id="statTelegram">0</div>
+          <div class="stat-sub" data-i18n="statTeleSub">Thông báo tức thì cho sale</div>
+        </div>
+      </section>
+
+      <div class="dashboard-split">
+        <!-- Left: Leads Feed -->
+        <div class="leads-column">
+          <div class="filter-bar">
+            <input type="text" id="filterSearch" class="input" placeholder="🔍 Tìm theo nội dung, SĐT, người đăng..." />
+            <select id="filterService" class="input select-sm">
+              <option value="all">Tất cả dịch vụ</option>
+            </select>
+            <select id="filterPlatform" class="input select-sm">
+              <option value="all">Mọi nền tảng</option>
+              <option value="facebook">📘 Facebook</option>
+              <option value="threads">🧵 Threads</option>
+            </select>
+            <select id="filterStatus" class="input select-sm">
+              <option value="all">Mọi trạng thái</option>
+              <option value="new">🔥 Khách mới</option>
+              <option value="contacted">✅ Đã liên hệ</option>
+              <option value="archived">📁 Lưu trữ</option>
+            </select>
+            <select id="filterSource" class="input select-sm">
+              <option value="all">Mọi nguồn</option>
+              <option value="search_api">🌐 Quét ngầm</option>
+              <option value="extension">🧩 Extension</option>
+            </select>
+            <a href="/api/leads/export.csv" id="btnExportCsv" class="btn btn-outline btn-sm">📥 Xuất CSV 👑</a>
+            <button class="btn btn-danger-ghost btn-sm" id="btnClearLeads">🗑️ Xóa hết</button>
+          </div>
+
+          <div id="leadsList" class="leads-list"></div>
+        </div>
+
+        <!-- Right: Test Playground & Live Logs -->
+        <aside class="side-column">
+          <div class="card">
+            <h3>🧪 Thử Nghiệm Lọc Bài & Bắn Tele</h3>
+            <p class="muted-sm">Dán thử 1 bài đăng trên Facebook vào đây để xem bộ từ khóa & AI Gemini chấm điểm khách thật hay bài quảng cáo:</p>
+            <textarea id="testPostContent" class="input textarea" rows="4" placeholder="VD: Mình cần tìm đơn vị thiết kế website bán mỹ phẩm và chạy quảng cáo trọn gói, bác nào nhận inbox báo giá giúp mình qua Zalo 0912345678 nhé!"></textarea>
+            <input type="text" id="testPostUrl" class="input mt-8" placeholder="Link bài Facebook (tùy chọn)" value="https://www.facebook.com/groups/kinhdoanh/posts/123456789" />
+            <button class="btn btn-primary w-full mt-10" id="btnRunTestPost">⚡ Phân Tích & Bắn Thử Về Tele</button>
+            <div id="testPostResult" class="test-result hidden"></div>
+          </div>
+
+          <div class="card mt-16">
+            <div class="card-header-row">
+              <h3>📜 Nhật Ký Hoạt Động</h3>
+              <span class="live-dot">LIVE</span>
+            </div>
+            <div id="logsList" class="logs-list"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- TAB 2: MULTI-SERVICE MANAGEMENT -->
+    <main class="tab-panel" id="tab-services">
+      <div class="section-header">
+        <div>
+          <h2>🗂️ Quản Lý Các Mảng Dịch Vụ & Bộ Từ Khóa</h2>
+          <p class="muted">Bạn làm đa dịch vụ có thể tạo không giới hạn nhóm ngành. Mỗi nhóm có từ khóa riêng và có thể bắn về chung 1 Telegram hoặc chia riêng từng nhóm sale.</p>
+        </div>
+        <button class="btn btn-primary" id="btnNewService">➕ Thêm Nhóm Dịch Vụ Mới</button>
+      </div>
+
+      <div id="servicesGrid" class="services-grid"></div>
+    </main>
+
+    <!-- TAB 3: SETTINGS -->
+    <main class="tab-panel" id="tab-settings">
+      <div class="settings-grid">
+        <!-- Card 1: Telegram -->
+        <div class="card">
+          <div class="card-title-icon">📨 1. Kết nối Telegram Nhận Khách</div>
+          <p class="muted-sm">
+            Bước 1: Mở Telegram tìm <b>@BotFather</b> → Gõ <code>/newbot</code> để nhận <b>Bot Token</b>.<br/>
+            Bước 2: Nhắn 1 tin bất kỳ (VD: <code>/start</code>) vào Bot vừa tạo (hoặc thêm Bot vào Group sale), sau đó bấm nút <b>"Tự động lấy Chat ID"</b> bên dưới.
+          </p>
+
+          <label class="field-label">Telegram Bot Token</label>
+          <input type="password" id="cfgTelegramToken" class="input" placeholder="VD: 748291038:AAHxyz..." />
+
+          <label class="field-label mt-12">Telegram Chat ID nhận thông báo chung</label>
+          <div class="input-row">
+            <input type="text" id="cfgTelegramChatId" class="input" placeholder="VD: 123456789 hoặc -100987654321" />
+            <button type="button" class="btn btn-secondary" id="btnDetectChatId">🔍 Tự lấy Chat ID</button>
+          </div>
+          <div id="detectedChatsBox" class="detected-chats hidden"></div>
+
+          <div class="mt-12">
+            <button type="button" class="btn btn-outline w-full" id="btnTestTelegram">📨 Gửi Tin Nhắn Test Về Telegram</button>
+          </div>
+        </div>
+
+        <!-- Card 2: AI Filter (Gemini / Gemma / Groq) -->
+        <div class="card">
+          <div class="card-title-icon">🧠 2. Bộ Lọc Khách Thông Minh Bằng AI (14.400 lượt/ngày)</div>
+          <p class="muted-sm">
+            AI đọc ngữ cảnh tiếng Việt để chặn 95% bài quảng cáo trá hình. Hỗ trợ cả <b>Google AI Studio</b> (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>) lẫn <b>Groq AI Siêu Tốc</b> (<a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> — miễn phí 14.400 lượt/ngày!).
+          </p>
+
+          <label class="checkbox-row mt-8">
+            <input type="checkbox" id="cfgUseAi" />
+            <span><b>Bật lọc ngữ cảnh bằng AI</b> (Khuyên dùng)</span>
+          </label>
+
+          <label class="field-label mt-12">Nguồn AI sử dụng</label>
+          <select id="cfgAiProvider" class="input">
+            <option value="gemini">Google Gemini + Gemma 3 (Tự xoay sang Gemma 14.400 lượt/ngày khi Gemini hết lượt)</option>
+            <option value="groq">Groq AI Siêu Tốc — Llama 3.3 70B (Miễn phí 14.400 lượt/ngày, 1-Click Gmail)</option>
+          </select>
+
+          <div id="geminiKeyWrap">
+            <label class="field-label mt-12">Gemini API Key <span class="hint">(Có thể dán nhiều key cách nhau dấu phẩy)</span></label>
+            <input type="password" id="cfgGeminiKey" class="input" placeholder="VD: AIzaSy..." />
+          </div>
+
+          <div id="groqKeyWrap" class="hidden">
+            <label class="field-label mt-12">Groq API Key (<a href="https://console.groq.com/keys" target="_blank" rel="noopener">Lấy miễn phí 10s bằng Gmail tại console.groq.com/keys</a>)</label>
+            <input type="password" id="cfgGroqKey" class="input" placeholder="VD: gsk_..." />
+          </div>
+
+          <div class="two-cols mt-12">
+            <div>
+              <label class="field-label">Model ưu tiên</label>
+              <select id="cfgGeminiModel" class="input">
+                <option value="auto">Tự động xoay vòng không lo hết lượt (Khuyên dùng)</option>
+                <option value="gemma-3-27b-it">Google Gemma 3 27B (14.400 lượt miễn phí/ngày!)</option>
+                <option value="gemini-2.5-flash-lite">Gemini Flash Lite</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Ngưỡng điểm khách thật tối thiểu (%)</label>
+              <input type="number" id="cfgMinConfidence" class="input" min="30" max="95" value="65" />
+            </div>
+          </div>
+
+          <label class="checkbox-row mt-12">
+            <input type="checkbox" id="cfgRequireIntent" />
+            <span>Bắt buộc bài viết có chứa tín hiệu cần thuê/mua trước khi gọi AI (Tiết kiệm 90% lượt AI)</span>
+          </label>
+
+          <div class="mt-12">
+            <button type="button" class="btn btn-outline w-full" id="btnTestGemini">🧠 Kiểm Tra Kết Nối AI</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Background Search API -->
+        <div class="card card-full">
+          <div class="card-title-icon">🌐 3. Cấu Hình Quét Ngầm Tự Động 24/7 (Không Cần Nick Facebook)</div>
+          <p class="muted-sm">
+            Cơ chế này tìm bài đăng & bình luận công khai trên Facebook thông qua Search API nên <b>tuyệt đối không dùng tài khoản Facebook của bạn, 0% rủi ro checkpoint hay khóa nick</b>.
+            Khuyên dùng <a href="https://serper.dev" target="_blank" rel="noopener">Serper.dev</a> (đăng ký miễn phí tặng sẵn 2.500 lượt quét Google tốc độ cao).
+          </p>
+
+          <div class="three-cols mt-12">
+            <div>
+              <label class="field-label">Nguồn Search API</label>
+              <select id="cfgSearchProvider" class="input">
+                <option value="tavily">Tavily Search API — Dễ lấy nhất (1-Click Gmail, 1.000 lượt/tháng)</option>
+                <option value="serper">Serper.dev Google Search API (2.500 lượt miễn phí)</option>
+                <option value="serpapi">SerpApi.com Google Search (100 lượt/tháng)</option>
+                <option value="google_cse">Google Custom Search JSON API</option>
+              </select>
+            </div>
+
+            <div id="tavilyKeyWrap" class="hidden">
+              <label class="field-label">Tavily API Key (<a href="https://app.tavily.com" target="_blank" rel="noopener">Lấy tại app.tavily.com</a>)</label>
+              <input type="password" id="cfgTavilyKey" class="input" placeholder="VD: tvly-dev-..." />
+            </div>
+
+            <div id="serperKeyWrap">
+              <label class="field-label">Serper.dev API Key</label>
+              <input type="password" id="cfgSerperKey" class="input" placeholder="Dán API key từ serper.dev..." />
+            </div>
+
+            <div id="serpApiKeyWrap" class="hidden">
+              <label class="field-label">SerpApi Key (<a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">Lấy tại serpapi.com</a>)</label>
+              <input type="password" id="cfgSerpApiKey" class="input" placeholder="Dán API key từ serpapi.com..." />
+            </div>
+
+            <div id="googleCseWrap" class="hidden">
+              <label class="field-label">Google API Key & CX ID</label>
+              <div class="input-row">
+                <input type="password" id="cfgGoogleKey" class="input" placeholder="Google API Key" />
+                <input type="text" id="cfgGoogleCx" class="input" placeholder="CX ID" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Độ mới của bài đăng trên FB</label>
+              <select id="cfgTimeRange" class="input">
+                <option value="qdr:h">Trong 1 giờ qua (Khách nóng nhất)</option>
+                <option value="qdr:d">Trong 24 giờ qua (Khuyên dùng)</option>
+                <option value="qdr:w">Trong 7 ngày qua</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="three-cols mt-12">
+            <div>
+              <label class="checkbox-row mt-22">
+                <input type="checkbox" id="cfgAutoScan" />
+                <span><b>Tự động quét ngầm định kỳ</b></span>
+              </label>
+            </div>
+            <div>
+              <label class="field-label">Chu kỳ quét lặp lại (Phút)</label>
+              <input type="number" id="cfgScanInterval" class="input" min="5" max="1440" value="30" />
+            </div>
+            <div>
+              <label class="field-label">Số kết quả tối đa / mỗi truy vấn</label>
+              <input type="number" id="cfgMaxResults" class="input" min="5" max="30" value="10" />
+            </div>
+          </div>
+
+          <div class="save-bar mt-16">
+            <button type="button" class="btn btn-primary btn-lg" id="btnSaveSettings">💾 Lưu Toàn Bộ Cấu Hình</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: CHROME EXTENSION GUIDE -->
+    <main class="tab-panel" id="tab-extension">
+      <div class="card">
+        <h2>🧩 Trợ Lý Chrome Extension — Hỗ Trợ Bắt Khách Trong Group Kín (Private Groups)</h2>
+        <p class="muted mt-8">
+          Các công cụ tìm kiếm bên ngoài chỉ đọc được bài và nhóm Công khai. Với các <b>Hội nhóm Kín (Private Groups)</b> mà bạn đã tham gia,
+          tiện ích mở rộng đi kèm này sẽ hoạt động như một trợ lý thông minh ngay khi bạn mở Group trên trình duyệt:
+        </p>
+
+        <div class="steps-cards mt-16">
+          <div class="step-box">
+            <div class="step-num">Bước 1</div>
+            <h4>Mở trang Tiện ích trình duyệt</h4>
+            <p>Trên Chrome / Edge / Cốc Cốc, gõ vào thanh địa chỉ: <code>chrome://extensions</code> rồi bật công tắc <b>Chế độ dành cho nhà phát triển (Developer mode)</b> ở góc phải trên cùng.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Bước 2</div>
+            <h4>Tải thư mục Extension</h4>
+            <p>Bấm nút <b>Tải tiện ích đã giải nén (Load unpacked)</b> và chọn thư mục <code>extension</code> nằm ngay bên trong thư mục dự án <code>fb-lead-hunter/extension</code>.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Bước 3</div>
+            <h4>Mở Group Facebook & Nhận Khách</h4>
+            <p>Khi bạn lướt bất kỳ Group Facebook nào, Extension tự động đối chiếu từ khóa các dịch vụ đang bật, <b>đóng khung nổi bật bài của khách cần mua</b> và gửi thẳng về AI Gemini → Telegram!</p>
+          </div>
+        </div>
+
+        <div class="safe-notice mt-16">
+          🛡️ <b>Cơ chế An toàn tuyệt đối cho tài khoản Facebook:</b> Tiện ích chỉ đọc nội dung các bài viết đang hiển thị tự nhiên trên màn hình của bạn (không tự ý spam request ngầm, không tự click hay bình luận dạo), đảm bảo nick chính của bạn an toàn 100%.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL ADD/EDIT SERVICE -->
+  <div id="serviceModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Thêm Nhóm Dịch Vụ Mới</h3>
+        <button class="btn-close" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="svcId" />
+        <div class="two-cols">
+          <div>
+            <label class="field-label">Tên mảng dịch vụ *</label>
+            <input type="text" id="svcName" class="input" placeholder="VD: Dịch vụ Kế toán / Thiết kế Nội thất..." />
+          </div>
+          <div class="two-cols">
+            <div>
+              <label class="field-label">Màu nhãn</label>
+              <input type="color" id="svcColor" class="input color-input" value="#6366f1" />
+            </div>
+            <div>
+              <label class="field-label">Trạng thái</label>
+              <select id="svcEnabled" class="input">
+                <option value="true">🟢 Đang bật quét</option>
+                <option value="false">⚪ Tạm tắt</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12">
+          <label class="field-label">Nền tảng mạng xã hội cần quét cho dịch vụ này</label>
+          <div class="input-row" style="gap: 20px; margin-top: 6px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="svcPlatFacebook" checked />
+              <span>📘 <b>Facebook</b> (Hội nhóm & Bài công khai)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="svcPlatThreads" checked />
+              <span>🧵 <b>Threads</b> (Bài đăng cầu cứu / tìm dịch vụ trên Threads)</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field-label mt-12">1. Từ khóa Sản phẩm / Dịch vụ của bạn * <span class="hint">(Mỗi dòng 1 cụm từ hoặc ngăn cách dấu phẩy)</span></label>
+        <textarea id="svcKeywords" class="input textarea" rows="4" placeholder="VD:&#10;thành lập công ty&#10;báo cáo thuế&#10;kế toán trọn gói"></textarea>
+
+        <div class="label-with-action mt-12">
+          <label class="field-label">2. Từ khóa Nhu cầu mua hàng (Buying Intent)</label>
+          <button type="button" class="link-btn" id="btnFillDefaultIntent">+ Điền bộ từ khóa nhu cầu chuẩn</button>
+        </div>
+        <textarea id="svcIntentKeywords" class="input textarea" rows="3" placeholder="cần tìm, cần thuê, xin báo giá, tư vấn giúp, ai nhận..."></textarea>
+
+        <div class="label-with-action mt-12">
+          <label class="field-label">3. Từ khóa Loại trừ Thợ / Đối thủ quảng cáo</label>
+          <button type="button" class="link-btn" id="btnFillDefaultExclude">+ Điền bộ loại trừ Seller mẫu</button>
+        </div>
+        <textarea id="svcExcludeKeywords" class="input textarea" rows="3" placeholder="bên em chuyên, cam kết uy tín, tuyển cộng tác viên..."></textarea>
+
+        <div class="group-target-box mt-12">
+          <label class="field-label">4. 🎯 Tìm khách theo Hội Nhóm Facebook cụ thể <span class="hint">(Tự tìm nhóm tự động hoặc dán link Group vào ô dưới)</span></label>
+
+          <div class="input-row mt-8">
+            <input type="text" id="groupDiscoverTopic" class="input" placeholder="Nhập chủ đề nhóm muốn tìm (VD: hỗ trợ mở khóa facebook, chợ thiết kế web... hoặc để trống)" />
+            <button type="button" class="btn btn-primary" id="btnDiscoverGroups" style="white-space:nowrap;">
+              🔍 Tự Tìm Nhóm FB
+            </button>
+          </div>
+
+          <div id="discoveredGroupsBox" class="discovered-groups-box hidden"></div>
+
+          <textarea id="svcTargetGroups" class="input textarea mt-8" rows="4" placeholder="Danh sách link Group đã chọn (mỗi dòng 1 link):&#10;https://www.facebook.com/groups/hotrofacebookvn&#10;https://www.facebook.com/groups/863865008743750"></textarea>
+          <label class="checkbox-row mt-8">
+            <input type="checkbox" id="svcOnlyTargetGroups" />
+            <span><b>Chỉ tìm khách riêng bên trong các Nhóm này</b> (Bỏ tích nếu muốn vừa ưu tiên các Nhóm này, vừa quét mở rộng toàn Facebook)</span>
+          </label>
+        </div>
+
+        <label class="field-label mt-12">Telegram Chat ID riêng cho mảng dịch vụ này <span class="hint">(Bỏ trống nếu muốn bắn về Chat ID chung)</span></label>
+        <input type="text" id="svcCustomChatId" class="input" placeholder="VD: -100123456789 (Dùng khi bạn muốn chia khách cho nhóm nhân viên riêng)" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelModal">Hủy</button>
+        <button class="btn btn-primary" id="btnSaveService">💾 Lưu Nhóm Dịch Vụ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./vietqr.js"></script>
+  <script src="./browser-runtime.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
